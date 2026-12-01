@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';"
+  />
+  <title>Block Blast — games.giongo.dev.br</title>
+  <meta
+    name="description"
+    content="Block Blast — Puzzle arcade 8x8 com combos consecutivos, multi-clear, efeitos visuais e áudio procedural direto no navegador."
+  />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta property="og:title" content="Block Blast — games.giongo.dev.br" />
+  <meta
+    property="og:description"
+    content="Encaixe blocos no tabuleiro 8x8, complete linhas e colunas simultâneas e acumule combos. Roda direto no celular e computador."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./block-blast.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="top-link" href="/" aria-label="Voltar para games.giongo.dev.br">← Jogos</a>
+
+      <div class="top-title" aria-label="Block Blast">
+        <span class="top-brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Block Blast</span>
+      </div>
+
+      <div class="top-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-help"
+          aria-label="Como jogar e estatísticas"
+          title="Como jogar e estatísticas"
+          aria-haspopup="dialog"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M9.2 9.4a3 3 0 0 1 5.6 1.2c0 1.8-2.8 2.2-2.8 4"></path>
+            <circle cx="12" cy="17.4" r="0.6" fill="currentColor"></circle>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-mute"
+          aria-label="Alternar som"
+          aria-pressed="false"
+          title="Silenciar som (M)"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-restart"
+          aria-label="Reiniciar partida"
+          title="Reiniciar partida (R)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <block-blast id="game" hide-controls show-title hub-url="/"></block-blast>
+    </main>
+  </div>
+
+  <!-- Help & Stats Modal (matching games.giongo.dev.br modal style) -->
+  <div class="modal-backdrop" id="help-modal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-head">
+        <h2 id="help-modal-title">Block Blast</h2>
+        <button type="button" class="icon-btn modal-close" id="btn-help-close" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-desc">
+        Arraste os blocos da bandeja para o tabuleiro 8×8. Complete linhas ou colunas inteiras para limpar espaço e somar pontos.
+      </p>
+
+      <ul class="rules-list">
+        <li><strong>Multi-Clear:</strong> limpe 2 ou mais linhas/colunas de uma vez para ganhar bônus extras.</li>
+        <li><strong>Combo:</strong> limpe blocos em jogadas seguidas para multiplicar sua pontuação.</li>
+        <li><strong>Tabuleiro Limpo:</strong> esvazie o grid inteiro para receber +1.000 pontos.</li>
+      </ul>
+
+      <div class="stats-grid" aria-label="Estatísticas salvas localmente">
+        <div class="stat-cell stat-cell--best">
+          <span class="stat-cell-label">Recorde</span>
+          <strong class="stat-cell-value" id="stat-best">0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell-label">Melhor Combo</span>
+          <strong class="stat-cell-value" id="stat-combo">x0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell-label">Linhas Limpas</span>
+          <strong class="stat-cell-value" id="stat-lines">0</strong>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-cell-label">Partidas</span>
+          <strong class="stat-cell-value" id="stat-games">0</strong>
+        </div>
+      </div>
+
+      <p class="kbd-hint">Atalhos no teclado: <kbd>R</kbd> reiniciar · <kbd>M</kbd> som · <kbd>Esc</kbd> fechar</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal btn-modal--danger" id="btn-reset-data">Resetar Recorde</button>
+        <button type="button" class="btn-modal btn-modal--primary" id="btn-help-ok">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./block-blast.js"></script>
+</body>
+</html>

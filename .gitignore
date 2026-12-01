@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment & logs
+.env*
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Agent temp directories
+.gemini/
+.claude/
+.cursor/
