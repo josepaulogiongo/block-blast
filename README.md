@@ -18,6 +18,18 @@ Puzzle arcade **8×8** feito 100% em HTML, CSS e JavaScript puro (zero dependên
 - **Cabeçalhos HTTP prontos (`_headers`)**: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` e `Cross-Origin-Resource-Policy`.
 - **Validação de persistência**: leitura defensiva do `localStorage` com limite de tamanho, verificação de schema e clamp numérico.
 
+## Estrutura do projeto
+
+```text
+├── index.html       # Casca arcade 100dvh, barra superior e modal de ajuda/estatísticas
+├── styles.css       # Tokens visuais e layout alinhados ao games.giongo.dev.br
+├── block-blast.css  # Estilos isolados do componente <block-blast> e animações GPU
+├── block-blast.js   # Engine do jogo, áudio procedural, drag & drop e persistência segura
+├── favicon.svg      # Ícone SVG no padrão escuro arredondado do catálogo
+├── _headers         # Cabeçalhos HTTP de segurança e cache para Cloudflare Pages/Workers
+└── LICENSE          # Licença MIT
+```
+
 ## Como rodar localmente
 
 Por usar ES Modules (`type="module"`), sirva a pasta com qualquer servidor estático local:
