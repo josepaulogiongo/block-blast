@@ -27,7 +27,7 @@ Puzzle arcade **8×8** feito 100% em HTML, CSS e JavaScript puro (zero dependên
 ├── block-blast.js   # Engine do jogo, áudio procedural, drag & drop e persistência segura
 ├── favicon.svg      # Ícone SVG no padrão escuro arredondado do catálogo
 ├── _headers         # Cabeçalhos HTTP de segurança e cache para Cloudflare Pages/Workers
-└── LICENSE          # Licença MIT
+└── LICENSE          # Direitos autorais (All Rights Reserved)
 ```
 
 ## Como rodar localmente
@@ -73,6 +73,8 @@ if (
 | `Enter` / `Espaço` | Iniciar ou jogar novamente nas telas de título/fim de jogo |
 | `Esc` | Fechar modal de ajuda e estatísticas |
 
-## Licença
+## Direitos Autorais
 
-[MIT](./LICENSE) © 2026 José Paulo Giongo
+Copyright © 2026 José Paulo Giongo — **All Rights Reserved** ([LICENSE](./LICENSE)).
+
+Este projeto está visível exclusivamente para fins de portfólio. Não é permitida a cópia, redistribuição, modificação ou uso comercial sem autorização expressa do autor.
